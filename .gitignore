@@ -1,0 +1,32 @@
+# Environment variables
+.env
+
+# Python virtual environment
+env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Django files
+db.sqlite3
+media/
+staticfiles/
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker local override files
+docker-compose.override.yml
+compose.override.yml
