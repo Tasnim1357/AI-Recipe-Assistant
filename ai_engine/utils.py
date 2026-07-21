@@ -69,7 +69,7 @@ def generate_recipe_prompt(ingredients_list, recipe_description):
         raise ValueError("At least one valid ingredient is required.")
 
     return f"""
-Create one complete and detailed recipe using these ingredients:
+Create one complete and detailed recipe using these ingredients only nothing else:
 
 {ingredients_str} and the following description: {recipe_description}
 

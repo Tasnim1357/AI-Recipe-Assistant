@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from .models import GeneratedRecipe, Ingredient, RecipeIngredient
-
+from ai_engine.utils import generate_recipe_prompt, call_gemini_api  
+import re  
 
 class IngredientSerializer(serializers.ModelSerializer):
     class Meta:
@@ -85,8 +86,6 @@ class IngredientSerializer(serializers.ModelSerializer):
 
 
 
-from ai_engine.utils import generate_recipe_prompt, call_gemini_api  # your Gemini utility
-
 class RecipeIngredientSerializer(serializers.ModelSerializer):
     ingredient = serializers.PrimaryKeyRelatedField(
         queryset=Ingredient.objects.all()
@@ -128,9 +127,19 @@ class RecipeSerializer(serializers.ModelSerializer):
         # )
 
                 # For simplicity, we can take first line as title, rest as instructions
-        lines = ai_instructions.splitlines()
+        # lines = ai_instructions.splitlines()
+        # title = lines[0] if lines else "Generated Recipe"
+        # instructions = "\n".join(lines[1:]).strip()
+
+         # 1️⃣ Clean AI output for frontend
+        cleaned_instructions = re.sub(r'^#+\s*', '', ai_instructions, flags=re.MULTILINE)
+        cleaned_instructions = re.sub(r'\n+', '\n', cleaned_instructions).strip()
+
+        # 2️⃣ Extract title from first line if present
+        lines = cleaned_instructions.splitlines()
         title = lines[0] if lines else "Generated Recipe"
-        instructions = "\n".join(lines[1:]).strip()
+        instructions = "\n".join(lines[1:]).strip() if len(lines) > 1 else cleaned_instructions
+
 
         # 4️⃣ Create GeneratedRecipe
         recipe = GeneratedRecipe.objects.create(
