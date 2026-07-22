@@ -81,7 +81,7 @@ ARG DATABASE_USERNAME
 ARG GEMINI_API_KEY
 ARG GEMINI_MODEL
 
-RUN python manage.py collectstatic --noinput
+# RUN python manage.py collectstatic --noinput
  
 # Switch to non-root user
 USER appuser
@@ -90,4 +90,6 @@ USER appuser
 EXPOSE 8000 
  
 # Start the application using Gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "3", "config.wsgi:application"]
+# CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "3", "config.wsgi:application"]
+
+CMD ["sh", "-c", "python manage.py collectstatic --noinput && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]
