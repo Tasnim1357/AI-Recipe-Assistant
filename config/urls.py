@@ -16,12 +16,57 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from users.views import (
+    CSRFTokenView,
+    CookieTokenObtainPairView,
+    CookieTokenRefreshView,
+    CurrentUserView,
+    LogoutView,
+)
+# from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
+# urlpatterns = [
+#     path('admin/', admin.site.urls),
+#     path("api/token/", TokenObtainPairView.as_view()),
+#     path("api/token/refresh/", TokenRefreshView.as_view()),
+#     path('api/users/', include('users.urls', namespace='users')),
+#     path('api/recipes/', include('recipes.urls', namespace='recipes')),
+# ]
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path("api/token/", TokenObtainPairView.as_view()),
-    path("api/token/refresh/", TokenRefreshView.as_view()),
-    path('api/users/', include('users.urls', namespace='users')),
-    path('api/recipes/', include('recipes.urls', namespace='recipes')),
+    path("admin/", admin.site.urls),
+
+    path(
+        "api/csrf/",
+        CSRFTokenView.as_view(),
+        name="csrf-token",
+    ),
+    path(
+        "api/token/",
+        CookieTokenObtainPairView.as_view(),
+        name="token-obtain-pair",
+    ),
+    path(
+        "api/token/refresh/",
+        CookieTokenRefreshView.as_view(),
+        name="token-refresh",
+    ),
+    path(
+        "api/token/logout/",
+        LogoutView.as_view(),
+        name="token-logout",
+    ),
+    path(
+        "api/users/me/",
+        CurrentUserView.as_view(),
+        name="current-user",
+    ),
+
+    path(
+        "api/users/",
+        include("users.urls", namespace="users"),
+    ),
+    path(
+        "api/recipes/",
+        include("recipes.urls", namespace="recipes"),
+    ),
 ]
