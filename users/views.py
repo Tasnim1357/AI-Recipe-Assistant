@@ -3,7 +3,7 @@ from rest_framework import status
 from rest_framework.permissions import AllowAny
 from .serializers import RegisterSerializer
 from rest_framework.views import APIView
-
+from django.contrib.auth import get_user_model
 from django.middleware.csrf import get_token
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
@@ -24,7 +24,7 @@ from rest_framework.permissions import IsAuthenticated
 from .models import NewUser
 
 
-
+User = get_user_model()
 # # Create your views here.
 class CustomUserCreateView(APIView):
     permission_classes = [AllowAny]
@@ -48,6 +48,46 @@ class CSRFTokenView(APIView):
         })
 
 
+# @method_decorator(csrf_protect, name="dispatch")
+# class CookieTokenObtainPairView(TokenObtainPairView):
+#     permission_classes = [AllowAny]
+#     authentication_classes = []
+
+#     def post(self, request, *args, **kwargs):
+#         response = super().post(request, *args, **kwargs)
+
+#         access_token = response.data.get("access")
+#         refresh_token = response.data.get("refresh")
+
+#         if not access_token or not refresh_token:
+#             return response
+
+#         token_data = AccessToken(access_token)
+#         user = NewUser.objects.get(
+#             pk=token_data["user_id"]
+#         )
+
+#         set_auth_cookies(
+#             response=response,
+#             access_token=access_token,
+#             refresh_token=refresh_token,
+#         )
+
+#         # Do not expose either token to frontend JavaScript.
+#         response.data = {
+#             "message": "Login successful.",
+#             "user": {
+#                 "id": user.id,
+#                 "email": user.email,
+#                 "user_name": user.user_name,
+#             },
+#         }
+
+#         return response
+
+
+
+
 @method_decorator(csrf_protect, name="dispatch")
 class CookieTokenObtainPairView(TokenObtainPairView):
     permission_classes = [AllowAny]
@@ -62,10 +102,14 @@ class CookieTokenObtainPairView(TokenObtainPairView):
         if not access_token or not refresh_token:
             return response
 
-        token_data = AccessToken(access_token)
-        user = NewUser.objects.get(
-            pk=token_data["user_id"]
-        )
+        try:
+            token_data = AccessToken(access_token)
+            user = User.objects.get(pk=token_data["user_id"])
+        except (TokenError, InvalidToken, User.DoesNotExist, KeyError):
+            return Response(
+                {"detail": "Unable to identify the authenticated user."},
+                status=status.HTTP_401_UNAUTHORIZED,
+            )
 
         set_auth_cookies(
             response=response,
@@ -73,7 +117,6 @@ class CookieTokenObtainPairView(TokenObtainPairView):
             refresh_token=refresh_token,
         )
 
-        # Do not expose either token to frontend JavaScript.
         response.data = {
             "message": "Login successful.",
             "user": {
@@ -84,7 +127,6 @@ class CookieTokenObtainPairView(TokenObtainPairView):
         }
 
         return response
-
 
 @method_decorator(csrf_protect, name="dispatch")
 class CookieTokenRefreshView(APIView):
