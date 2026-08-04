@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from .models import GeneratedRecipe, Ingredient
 from .serializers import IngredientSerializer, RecipeSerializer
-from rest_framework.generics import ListCreateAPIView
+from rest_framework.generics import ListCreateAPIView,RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import IsAuthenticated
 
 # Create your views here.
@@ -9,6 +9,11 @@ from rest_framework.permissions import IsAuthenticated
 
 
 class IngredientListCreateView(ListCreateAPIView):
+    queryset = Ingredient.objects.all()
+    serializer_class = IngredientSerializer
+
+
+class IngredientUpdateDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = Ingredient.objects.all()
     serializer_class = IngredientSerializer
 
@@ -26,3 +31,5 @@ class GeneratedRecipeListCreateView(ListCreateAPIView):
 
     def get_queryset(self):
         return GeneratedRecipe.objects.all()
+
+    

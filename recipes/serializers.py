@@ -8,6 +8,11 @@ class IngredientSerializer(serializers.ModelSerializer):
         model = Ingredient
         fields = '__all__'
 
+    def validate_name(self, value):
+        if Ingredient.objects.filter(name__iexact=value).exists():
+            raise serializers.ValidationError("Ingredient with this name already exists.")
+        return value
+
 
 
 # class RecipeSerializer(serializers.ModelSerializer):
