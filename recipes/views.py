@@ -35,4 +35,7 @@ class GeneratedRecipeListCreateView(ListCreateAPIView):
         user = self.request.user
         return GeneratedRecipe.objects.filter(user=user)
 
-    
+class GeneratedRecipeRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
+    queryset = GeneratedRecipe.objects.all()
+    serializer_class = RecipeSerializer
+    permission_classes = [IsAuthenticated]   

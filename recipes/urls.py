@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import GeneratedRecipeListCreateView, IngredientListCreateView, RecipeListCreateView, IngredientUpdateDeleteView
+from .views import GeneratedRecipeListCreateView, GeneratedRecipeRetrieveUpdateDestroyView, IngredientListCreateView, RecipeListCreateView, IngredientUpdateDeleteView
 
 app_name = "recipes"
 
@@ -8,4 +8,5 @@ urlpatterns = [
     path('ingredients/<int:pk>/', IngredientUpdateDeleteView.as_view(), name='ingredient-update-delete'),
     path('createlist/', RecipeListCreateView.as_view(), name='recipe-list-create'),
     path('AI/', GeneratedRecipeListCreateView.as_view(), name='recipe-listAIcreate'),
+    path('AI/<int:pk>/', GeneratedRecipeRetrieveUpdateDestroyView.as_view(), name='recipe-listAIcreate'),
 ]
