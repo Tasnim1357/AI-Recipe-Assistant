@@ -1,8 +1,12 @@
 from django.conf import settings
 
+ACCESS_COOKIE_MAX_AGE = int(
+    settings.SIMPLE_JWT["ACCESS_TOKEN_LIFETIME"].total_seconds()
+)
 
-ACCESS_COOKIE_MAX_AGE = 10 * 60
-REFRESH_COOKIE_MAX_AGE = 7 * 24 * 60 * 60
+REFRESH_COOKIE_MAX_AGE = int(
+    settings.SIMPLE_JWT["REFRESH_TOKEN_LIFETIME"].total_seconds()
+)
 
 
 def set_access_cookie(response, access_token):
