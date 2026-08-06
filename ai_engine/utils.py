@@ -53,25 +53,36 @@ GEMINI_API_URL = (
 
 
 def generate_recipe_prompt(ingredients_list, recipe_description):
+    
+    ingredients_text = "\n".join(
+        [
+            f"- {ingredient['name']} ({ingredient['quantity']})"
+            for ingredient in ingredients_list
+        ]
+    )
     """
     Creates a prompt for Gemini based on the supplied ingredients and recipe description.
     """
     if not ingredients_list:
         raise ValueError("At least one ingredient is required.")
 
-    ingredients_str = ", ".join(
-        str(ingredient).strip()
-        for ingredient in ingredients_list
-        if str(ingredient).strip()
-    )
+    # ingredients_str = ", ".join(
+    #     str(ingredient).strip()
+    #     for ingredient in ingredients_list
+    #     if str(ingredient).strip()
+    # )
 
+    # if not ingredients_str:
+    #     raise ValueError("At least one valid ingredient is required.")
+
+    ingredients_str = ingredients_text.strip()
     if not ingredients_str:
         raise ValueError("At least one valid ingredient is required.")
 
     return f"""
-Create one complete and detailed recipe using these ingredients only nothing else:
+Create one complete and detailed recipe using these ingredients with their quantities only nothing else extra:
 
-{ingredients_str} and the following description: {recipe_description}
+{ingredients_text} and the following description: {recipe_description}
 
 Return the complete recipe using this exact structure:
 

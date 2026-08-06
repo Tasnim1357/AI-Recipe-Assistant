@@ -117,10 +117,23 @@ class RecipeSerializer(serializers.ModelSerializer):
 
 # for ri in recipe_ingredients_data:
 #     ingredient_names.append(ri['ingredient'].name)
-        ingredient_names = [ri['ingredient'].name for ri in recipe_ingredients_data]
-        recipe_description = validated_data.get("description", "")
-        prompt = generate_recipe_prompt(ingredient_names, recipe_description)
+        # ingredient_names = [ri['ingredient'].name for ri in recipe_ingredients_data]
+        # recipe_description = validated_data.get("description", "")
+        # prompt = generate_recipe_prompt(ingredient_names, recipe_description)
+        ingredients_with_quantity = [
+            {
+                "name": ri['ingredient'].name,
+                "quantity": ri.get('quantity', '')
+            }
+            for ri in recipe_ingredients_data
+        ]
 
+        recipe_description = validated_data.get("description", "")
+
+        prompt = generate_recipe_prompt(
+            ingredients_with_quantity,
+            recipe_description
+        )
         # 2️⃣ Call Gemini API
         ai_instructions = call_gemini_api(prompt)
 
