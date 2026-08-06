@@ -91,6 +91,26 @@ Return the complete recipe using this exact structure:
 ## Description
 Provide a brief description of the recipe.
 
+## Nutrition Information
+
+Provide estimated nutritional breakdown:
+
+- Total calories:
+- Calories per serving:
+- Protein:
+- Carbohydrates:
+- Fat:
+- Fiber:
+
+
+## Health Benefits
+
+Explain:
+- Why this recipe is healthy
+- Benefits of main ingredients
+- Who this recipe is suitable for
+
+
 ## Preparation Information
 - Preparation time:
 - Cooking time:

@@ -22,6 +22,16 @@ class GeneratedRecipe(models.Model):
     description = models.TextField()
 
     instructions = models.TextField()
+    nutrition_info = models.TextField(
+        blank=True,
+        null=True
+    )
+
+    health_benefits = models.TextField(
+        blank=True,
+        null=True
+    )
+
 
     created_at = models.DateTimeField(
         auto_now_add=True
