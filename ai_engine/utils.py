@@ -93,7 +93,7 @@ Provide a brief description of the recipe.
 
 ## Nutrition Information
 
-Provide estimated nutritional breakdown:
+Nutritional breakdown:
 
 - Total calories:
 - Calories per serving:
