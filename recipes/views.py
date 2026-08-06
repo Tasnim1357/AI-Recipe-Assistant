@@ -11,11 +11,13 @@ from rest_framework.permissions import IsAuthenticated
 class IngredientListCreateView(ListCreateAPIView):
     queryset = Ingredient.objects.all()
     serializer_class = IngredientSerializer
+    permission_classes = [IsAuthenticated]
 
 
 class IngredientUpdateDeleteView(RetrieveUpdateDestroyAPIView):
     queryset = Ingredient.objects.all()
     serializer_class = IngredientSerializer
+    permission_classes = [IsAuthenticated]
 
 
 class RecipeListCreateView(ListCreateAPIView):
@@ -30,6 +32,7 @@ class GeneratedRecipeListCreateView(ListCreateAPIView):
     #     return GeneratedRecipe.objects.filter(user=self.request.user)    
 
     def get_queryset(self):
-        return GeneratedRecipe.objects.all()
+        user = self.request.user
+        return GeneratedRecipe.objects.filter(user=user)
 
     
